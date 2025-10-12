@@ -1,7 +1,6 @@
 ---
 source: tests/integration.rs
 expression: code
-snapshot_kind: text
 ---
 // GENERATED CODE (ch2rs v0.1.8)
 #![cfg_attr(rustfmt, rustfmt::skip)]
@@ -14,9 +13,6 @@ ch2rs ch2rs_test -S \
         --derive Clone \
         --derive PartialEq \
         -T 'FixedString(5)=[u8; 5]' \
-        -T 'Date=u16' \
-        -T 'DateTime=u32' \
-        -T 'DateTime64(9)=u64' \
         -T 'Decimal(18, 9)=u64' \
         -O 'blob=Vec<u8>' \
         -B 'blob' \
@@ -52,8 +48,29 @@ pub struct Row<'a> {
     pub f32: f32,
     pub f64: f64,
     pub d: u16,
+    pub d_opt: Option<u16>,
+    pub d32: i32,
+    pub d32_opt: Option<i32>,
     pub dt: u32,
-    pub dt64: u64,
+    pub dt_opt: Option<u32>,
+    pub dt64_0: i64,
+    pub dt64_0_opt: Option<i64>,
+    pub dt64_3: i64,
+    pub dt64_3_opt: Option<i64>,
+    pub dt64_6: i64,
+    pub dt64_6_opt: Option<i64>,
+    pub dt64_9: i64,
+    pub dt64_opt: Option<i64>,
+    pub t: i32,
+    pub t_opt: Option<i32>,
+    pub t64_0: i64,
+    pub t64_0_opt: Option<i64>,
+    pub t64_3: i64,
+    pub t64_3_opt: Option<i64>,
+    pub t64_6: i64,
+    pub t64_6_opt: Option<i64>,
+    pub t64_9: i64,
+    pub t64_9_opt: Option<i64>,
     #[serde(with = "::clickhouse::serde::ipv4")]
     pub ipv4: ::std::net::Ipv4Addr,
     #[serde(with = "::clickhouse::serde::ipv4::option")]
